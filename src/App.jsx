@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import localforage from 'localforage';
 import { v4 as uuidv4 } from 'uuid';
+import { applyLegWin, snapshotScores } from './scoring.js';
 
 // --- UI Komponenty ---
 
@@ -1275,23 +1276,18 @@ const App = () => {
   const recordLegWin = async (playerIdx) => {
     if (!activeGame || activeGame.status === 'finished') return;
 
-    const nextScores = JSON.parse(JSON.stringify(activeGame.scores));
-    const scoresBeforeLeg = JSON.parse(JSON.stringify(activeGame.scores)); // Snapshot before update
-    const nextHistory = [...(activeGame.history || []), { 
-        playerIdx: playerIdx, 
-        scoresBeforeLeg: scoresBeforeLeg 
+    const scoresBeforeLeg = snapshotScores(activeGame.scores); // Snapshot before update
+    const nextHistory = [...(activeGame.history || []), {
+        playerIdx: playerIdx,
+        scoresBeforeLeg: scoresBeforeLeg
     }];
-    
-    nextScores[playerIdx].legs += 1;
 
-    if (nextScores[playerIdx].legs >= activeGame.legsPerSet) {
-      nextScores[playerIdx].sets += 1;
-      nextScores.forEach(s => s.legs = 0);
-    }
+    const { scores: nextScores, finished } = applyLegWin(
+      activeGame.scores, playerIdx, activeGame.legsPerSet, activeGame.targetSets);
 
     let nextStatus = 'playing';
     let winner = null;
-    if (nextScores[playerIdx].sets >= activeGame.targetSets) {
+    if (finished) {
       nextStatus = 'finished';
       winner = activeGame.players[playerIdx];
       
