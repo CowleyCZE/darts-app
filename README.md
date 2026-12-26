@@ -1,3 +1,8 @@
+> **Stav: pozastavené MVP (poslední věcná změna 5. 1. 2026), předchůdce
+> aplikace [DartsTracker](https://github.com/CowleyCZE/DartsTracker).**
+> Aktivní vývoj probíhá v DartsTrackeru; tenhle repozitář zůstává jako
+> historické MVP a je navržený k archivaci. Pravidla: [AGENTS.md](AGENTS.md).
+
 # 🎯 Darts Tracker
 
 Jednoduchá a intuitivní aplikace pro sledování skóre v šipkách, která umožňuje hráčům spravovat statistiky a historii zápasů přímo na zařízení. Tato aplikace je vytvořena pomocí React.js, Tailwind CSS a Capacitor.js, což umožňuje její spuštění jako progresivní webovou aplikaci (PWA) nebo jako nativní Android aplikaci.
